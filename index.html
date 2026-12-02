@@ -180,7 +180,7 @@ button.deseo-cuerpo:hover .texto{text-decoration:underline;text-decoration-color
 .anadir-fila:hover{background:rgba(255,255,255,.65);border-color:var(--granate)}
 .vacio{text-align:center;color:var(--tinta-suave);padding:18px 8px 6px;font-style:italic}
 .vacio-grande{text-align:center;padding:16px 10px 4px;color:var(--tinta-suave)}
-.vacio-grande svg{width:92px;height:92px;margin-bottom:6px;opacity:.9}
+.vacio-grande>svg{width:92px;height:92px;margin-bottom:6px;opacity:.9}
 .vacio-grande p{margin:0 0 14px;font-size:1rem}
 .btn-granate{display:inline-flex;align-items:center;gap:8px;background:var(--granate);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:800;transition:filter .15s,transform .1s}
 .btn-granate:hover{filter:brightness(1.1)}
@@ -259,6 +259,20 @@ body.sin-scroll{overflow:hidden}
 .pie-hoja{display:flex;align-items:center;gap:8px;justify-content:flex-end}
 .pie-hoja .btn-granate{flex:1;justify-content:center;max-width:260px}
 .pie-hoja .btn-peligro{margin-right:auto}
+
+/* Compartir */
+.pie-carta{display:flex;justify-content:center;margin-top:14px}
+.pie-carta:empty{display:none}
+.btn-compartir-carta{display:inline-flex;align-items:center;gap:8px;background:rgba(154,35,53,.08);color:var(--granate);border:1px solid rgba(154,35,53,.25);border-radius:999px;padding:10px 18px;font-weight:800;transition:background .2s}
+.btn-compartir-carta:hover{background:rgba(154,35,53,.15)}
+.vista-previa{display:flex;justify-content:center;align-items:center;height:min(46vh,420px);margin:0 auto 10px;border-radius:14px;overflow:hidden;background:rgba(13,22,51,.9);box-shadow:inset 0 0 0 1px rgba(122,98,72,.3)}
+.vista-previa img{max-width:100%;max-height:100%;display:block;object-fit:contain}
+.pista-compartir{text-align:center;color:var(--tinta-suave);font-size:.9rem;margin:0 0 14px}
+.acciones-compartir{display:grid;gap:8px}
+.acciones-compartir .btn-granate{justify-content:center;padding:14px}
+.btn-opcion{display:flex;align-items:center;justify-content:center;gap:8px;background:#fffdf7;border:1px solid rgba(122,98,72,.35);color:var(--tinta);border-radius:12px;padding:13px;font-weight:800;transition:background .2s}
+.btn-opcion:hover{background:#fff}
+.btn-opcion:disabled{opacity:.5}
 
 /* ---------- Avisos ---------- */
 .avisos{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + var(--seguro-abajo));z-index:70;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,440px);pointer-events:none}
@@ -390,6 +404,10 @@ const SVG = {
   compartir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
   instalar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>',
   salir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
+  camara: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+  imagen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',
+  email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="m3 6 9 7 9-7"/></svg>',
+  descargar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
   papelera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
   vacio: '<svg viewBox="0 0 96 96" fill="none"><path d="M18 30h60v42a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="#efe1c1" stroke="#9a2335" stroke-width="2.5"/><path d="m18 32 30 22 30-22" stroke="#9a2335" stroke-width="2.5" stroke-linejoin="round"/><circle cx="48" cy="56" r="7" fill="#9a2335"/><path d="M72 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#d9a441"/><path d="M22 10l1.4 4 4 1.4-4 1.4L22 21l-1.4-4.2-4-1.4 4-1.4z" fill="#d9a441"/></svg>',
 };
@@ -652,6 +670,11 @@ function pintarCabecera() {
 function abrirMenu(btn) {
   if (capas.some((c) => c.tipo === "menu")) return;
   const opciones = [];
+  const tieneFoto = !!fotoDe(estado.yo);
+  opciones.push(h("button", { role: "menuitem", type: "button", onclick: () => { cerrarCapa(capa); elegirFoto(); } }, icono("camara"), tieneFoto ? "Cambiar foto de perfil" : "Añadir foto de perfil"));
+  if (tieneFoto) opciones.push(h("button", { role: "menuitem", type: "button", onclick: () => { cerrarCapa(capa); cambiarFoto(""); } }, icono("papelera"), "Quitar foto"));
+  opciones.push(h("button", { role: "menuitem", type: "button", onclick: () => { cerrarCapa(capa); compartirCarta(estado.yo); } }, icono("imagen"), "Compartir mi carta"));
+  opciones.push(h("hr"));
   opciones.push(h("button", { role: "menuitem", type: "button", onclick: () => { cerrarCapa(capa); cambiarPersona(); } }, icono("cambiar"), "Cambiar de persona"));
   opciones.push(h("button", { role: "menuitem", type: "button", onclick: () => { cerrarCapa(capa); compartir(); } }, icono("compartir"), "Invitar a la familia"));
   if (!esApp()) opciones.push(h("button", { role: "menuitem", type: "button", onclick: () => { cerrarCapa(capa); instalar(); } }, icono("instalar"), "Instalar en el móvil"));
@@ -786,7 +809,7 @@ function refrescarNav() {
 }
 
 /* ---- Mi carta ---- */
-let refLista = null, refPerfil = null, refContador = null, ultimoAnadido = null;
+let refLista = null, refPerfil = null, refContador = null, refPieMio = null, ultimoAnadido = null;
 function pintarMiCarta() {
   const p = persona(estado.yo);
   const cont = $("#contenido");
@@ -800,36 +823,42 @@ function pintarMiCarta() {
     h("p", { class: "intro" }, "Este año me he portado bastante bien, así que os escribo lo que me haría ilusión encontrar el día 6."),
     refContador,
     refLista,
-    h("div", { class: "firma" }, p.nombre)));
+    h("div", { class: "firma" }, p.nombre),
+    refPieMio = h("div", { class: "pie-carta" })));
   pintarPerfil();
   pintarListaPropia();
 }
 
 let fotoProcesando = false;
-function pintarPerfil(mensaje) {
-  if (!refPerfil?.isConnected) return;
-  const p = persona(estado.yo);
-  const tiene = !!fotoDe(p.id);
-  refPerfil.textContent = "";
-  const input = h("input", { type: "file", accept: "image/*", class: "oculto", onchange: async (e) => {
-    const archivo = e.target.files?.[0];
-    e.target.value = "";
+/* Abre el selector de fotos del móvil (debe llamarse desde un toque del usuario) */
+function elegirFoto() {
+  const input = h("input", { type: "file", accept: "image/*", class: "oculto" });
+  input.addEventListener("change", async () => {
+    const archivo = input.files?.[0];
+    input.remove();
     if (!archivo) return;
     fotoProcesando = true; pintarPerfil();
     try { cambiarFoto(await prepararFoto(archivo)); }
     catch (err) { aviso(err.message, { error: true }); }
     finally { fotoProcesando = false; pintarPerfil(); }
-  } });
+  });
+  document.body.append(input);
+  input.click();
+}
+function pintarPerfil(mensaje) {
+  if (!refPerfil?.isConnected) return;
+  const p = persona(estado.yo);
+  const tiene = !!fotoDe(p.id);
+  refPerfil.textContent = "";
   refPerfil.append(
-    h("button", { type: "button", class: "perfil-foto", "aria-label": tiene ? "Cambiar foto de perfil" : "Añadir foto de perfil", disabled: fotoProcesando, onclick: () => input.click() },
+    h("button", { type: "button", class: "perfil-foto", "aria-label": tiene ? "Cambiar foto de perfil" : "Añadir foto de perfil", disabled: fotoProcesando, onclick: elegirFoto },
       avatar(p, "mediano"), h("span", { class: "camara", "aria-hidden": "true" }, "📷")),
-    h("div", {},
+    h("div", { style: "flex:1;min-width:0" },
       h("div", { class: "perfil-nombre" }, "Carta de " + p.nombre),
       h("div", { class: "perfil-acciones" },
-        h("button", { type: "button", class: "mini", disabled: fotoProcesando, onclick: () => input.click() }, fotoProcesando ? "Preparando…" : tiene ? "Cambiar foto" : "Añadir foto de perfil"),
+        h("button", { type: "button", class: "mini", disabled: fotoProcesando, onclick: elegirFoto }, fotoProcesando ? "Preparando…" : tiene ? "Cambiar foto" : "Añadir foto de perfil"),
         tiene && !fotoProcesando ? h("button", { type: "button", class: "mini peligro", onclick: () => cambiarFoto("") }, "Quitar") : null),
-      mensaje ? h("div", { class: "perfil-error", role: "alert" }, mensaje) : null),
-    input);
+      mensaje ? h("div", { class: "perfil-error", role: "alert" }, mensaje) : null));
 }
 function cambiarFoto(foto) {
   const anterior = estado.datos[estado.yo];
@@ -849,6 +878,10 @@ function pintarListaPropia() {
   refLista.textContent = "";
   const items = ordenar(itemsDe(estado.yo));
   refContador.textContent = items.length ? `${items.length} ${items.length === 1 ? "deseo" : "deseos"}` : "";
+  if (refPieMio) {
+    refPieMio.textContent = "";
+    if (items.length) refPieMio.append(h("button", { type: "button", class: "btn-compartir-carta", onclick: () => compartirCarta(estado.yo) }, icono("compartir"), "Compartir mi carta"));
+  }
   if (!items.length) {
     refLista.append(h("div", { class: "vacio-grande" },
       (() => { const d = h("div"); d.innerHTML = SVG.vacio; return d.firstChild; })(),
@@ -905,6 +938,7 @@ function alternarFav(id, boton) {
 /* ---- Hoja para añadir / editar ---- */
 function abrirFormulario(item, origen) {
   if (capas.some((c) => c.tipo === "hoja")) return;
+  $("#avisos").textContent = "";
   if (!item && itemsDe(estado.yo).length >= MAX_DESEOS) { aviso(`Máximo ${MAX_DESEOS} deseos. ¡Los camellos no pueden con más!`); return; }
   const editando = !!item;
   const iTexto = h("input", { type: "text", id: "fTexto", maxlength: "120", placeholder: "Ej.: Zapatillas de trail", autocomplete: "off", enterkeyhint: "next", value: item?.texto || "" });
@@ -1066,6 +1100,7 @@ function contenidoCarta(id) {
     h("p", { class: "saludo" }, "Queridos Reyes Magos:"),
     items.length ? h("ol", { class: "deseos" }, items.map((it, i) => filaDeseo(it, i, false))) : h("p", { class: "vacio" }, "Esta carta se ha quedado en blanco."),
     h("div", { class: "firma" }, p.nombre),
+    items.length ? h("div", { class: "pie-carta" }, h("button", { type: "button", class: "btn-compartir-carta", onclick: () => compartirCarta(id) }, icono("compartir"), "Compartir carta")) : null,
   ];
 }
 function abrirCarta(id, origen) {
@@ -1110,6 +1145,171 @@ function refrescarModal() {
   modalActual.cuerpo.textContent = "";
   modalActual.cuerpo.append(...contenidoCarta(modalActual.id));
   marcarVisto(modalActual.id);
+}
+
+/* ---------- Compartir la carta como imagen ---------- */
+function envolver(ctx, texto, ancho) {
+  const lineas = [];
+  for (const parrafo of String(texto).split(/\n/)) {
+    let linea = "";
+    for (const palabra of parrafo.split(/\s+/)) {
+      const prueba = linea ? linea + " " + palabra : palabra;
+      if (ctx.measureText(prueba).width <= ancho || !linea) {
+        if (ctx.measureText(prueba).width > ancho && !linea) {
+          // palabra larguísima: la partimos
+          let trozo = "";
+          for (const ch of palabra) { if (ctx.measureText(trozo + ch).width > ancho) { lineas.push(trozo); trozo = ""; } trozo += ch; }
+          linea = trozo;
+        } else linea = prueba;
+      } else { lineas.push(linea); linea = palabra; }
+    }
+    lineas.push(linea);
+  }
+  return lineas;
+}
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+    const rr = Array.isArray(r) ? r : [r, r, r, r];
+    const [a, b, c, d] = rr.length === 4 ? rr : [rr[0], rr[0], rr[0], rr[0]];
+    this.moveTo(x + a, y); this.arcTo(x + w, y, x + w, y + h, b); this.arcTo(x + w, y + h, x, y + h, c);
+    this.arcTo(x, y + h, x, y, d); this.arcTo(x, y, x + w, y, a); this.closePath();
+  };
+}
+function cargarImagen(src) {
+  return new Promise((ok) => { if (!src) return ok(null); const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+}
+async function generarImagenCarta(id) {
+  const p = persona(id);
+  const items = ordenar(itemsDe(id));
+  await Promise.all([
+    document.fonts.load('700 70px "Cormorant Garamond"'), document.fonts.load('700 66px "Dancing Script"'),
+    document.fonts.load('800 34px Nunito'), document.fonts.load('italic 400 28px Nunito'), document.fonts.load('700 26px Nunito'),
+  ].map((pr) => pr.catch(() => {})));
+  const foto = await cargarImagen(fotoDe(id));
+  const W = 1080, M = 54, IN = 110, X0 = M + IN + 46, ANCHO = W - X0 - M - IN + 30;
+  const F = { titulo: '700 70px "Cormorant Garamond", Georgia, serif', saludo: '700 66px "Dancing Script", cursive', item: '800 36px Nunito, system-ui, sans-serif',
+    notas: 'italic 400 28px Nunito, system-ui, sans-serif', enlace: '700 26px Nunito, system-ui, sans-serif', num: '700 40px "Cormorant Garamond", Georgia, serif',
+    pie: '700 26px Nunito, system-ui, sans-serif', firma: '700 64px "Dancing Script", cursive', peq: '800 22px Nunito, system-ui, sans-serif' };
+  const medir = document.createElement("canvas").getContext("2d");
+  // 1) Maquetación
+  const bloques = items.map((it) => {
+    medir.font = F.item; const lt = envolver(medir, it.texto, ANCHO - (it.fav ? 50 : 0));
+    medir.font = F.notas; const ln = it.notas ? envolver(medir, it.notas, ANCHO) : [];
+    const dom = enlaceSeguro(it.enlace) ? dominio(enlaceSeguro(it.enlace)) : "";
+    const alto = lt.length * 46 + ln.length * 38 + (dom ? 40 : 0) + 40;
+    return { it, lt, ln, dom, alto };
+  });
+  const cabecera = 380, pie = 250;
+  const H = Math.max(1350, cabecera + bloques.reduce((s, b) => s + b.alto, 0) + (items.length ? 0 : 90) + pie);
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  // 2) Fondo de noche
+  let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0d1633"); g.addColorStop(.6, "#18264f"); g.addColorStop(1, "#2a2350");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 90; i++) { ctx.fillStyle = `rgba(255,255,255,${Math.random() * .5 + .2})`; ctx.beginPath(); ctx.arc(Math.random() * W, Math.random() * H, Math.random() * 2.2 + .5, 0, 7); ctx.fill(); }
+  // Pergamino
+  const px = M, py = 120, pw = W - 2 * M, ph = H - py - 90;
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
+  g = ctx.createRadialGradient(W / 2, py, 50, W / 2, py, ph); g.addColorStop(0, "#fffaf0"); g.addColorStop(.55, "#f8efdb"); g.addColorStop(1, "#efe1c1");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, [10, 10, 24, 24]); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = "rgba(154,35,53,.3)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(px + 18, py + 18, pw - 36, ph - 36, [6, 6, 18, 18]); ctx.stroke();
+  // Estrella de Oriente
+  const estrella = (x, y, r, color) => { ctx.fillStyle = color; ctx.beginPath(); for (let k = 0; k < 8; k++) { const a = (Math.PI / 4) * k - Math.PI / 2, rr = k % 2 ? r * .22 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); };
+  ctx.save(); ctx.shadowColor = "rgba(241,196,107,.9)"; ctx.shadowBlur = 40; estrella(W - 120, 70, 58, "#fff3cf"); ctx.restore();
+  // Título superior
+  ctx.fillStyle = "#f1c46b"; ctx.font = F.peq; ctx.letterSpacing = "6px"; ctx.fillText("CARTA A LOS REYES MAGOS", M + 10, 74); ctx.letterSpacing = "0px";
+  // Avatar
+  const ax = px + IN - 20, ay = py + 70, ar = 62;
+  ctx.save(); ctx.beginPath(); ctx.arc(ax + ar, ay + ar, ar, 0, 7); ctx.closePath(); ctx.fillStyle = p.color; ctx.fill(); ctx.clip();
+  if (foto) ctx.drawImage(foto, ax, ay, ar * 2, ar * 2);
+  else { ctx.fillStyle = "#fff"; ctx.font = '700 70px "Cormorant Garamond", Georgia, serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(inicial(p), ax + ar, ay + ar + 4); }
+  ctx.restore(); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.strokeStyle = "rgba(154,35,53,.4)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(ax + ar, ay + ar, ar + 6, 0, 7); ctx.stroke();
+  ctx.fillStyle = "#3a2a1c"; ctx.font = F.titulo; ctx.fillText("Carta de " + p.nombre, ax + ar * 2 + 30, ay + ar + 22);
+  // Saludo
+  ctx.fillStyle = "#9a2335"; ctx.font = F.saludo; ctx.fillText("Queridos Reyes Magos:", px + IN - 20, py + 300);
+  // Deseos
+  let y = py + cabecera;
+  if (!items.length) { ctx.fillStyle = "#7a6248"; ctx.font = F.notas; ctx.fillText("Esta carta todavía está en blanco.", X0, y); y += 90; }
+  bloques.forEach((b, i) => {
+    ctx.fillStyle = "#9a2335"; ctx.font = F.num; ctx.fillText((i + 1) + ".", px + IN - 20, y + 2);
+    ctx.fillStyle = "#3a2a1c"; ctx.font = F.item;
+    b.lt.forEach((l, k) => ctx.fillText(l, X0, y + k * 46));
+    if (b.it.fav) estrella(X0 + Math.min(ANCHO, ctx.measureText(b.lt[0]).width) + 32, y - 12, 20, "#d9a441");
+    let yy = y + (b.lt.length - 1) * 46;
+    if (b.dom) { yy += 40; ctx.fillStyle = "#9a2335"; ctx.font = F.enlace; ctx.fillText("↗ " + b.dom, X0, yy); }
+    if (b.ln.length) { ctx.fillStyle = "#7a6248"; ctx.font = F.notas; b.ln.forEach((l) => { yy += 38; ctx.fillText(l, X0, yy); }); }
+    y += b.alto;
+    if (i < bloques.length - 1) { ctx.strokeStyle = "rgba(122,98,72,.22)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px + IN - 20, y - 34); ctx.lineTo(px + pw - IN + 20, y - 34); ctx.stroke(); }
+  });
+  // Firma y pie
+  ctx.fillStyle = "#3a2a1c"; ctx.font = F.firma; ctx.textAlign = "right"; ctx.fillText(p.nombre, px + pw - IN + 20, py + ph - 110);
+  ctx.textAlign = "center"; ctx.fillStyle = "rgba(245,247,255,.75)"; ctx.font = F.pie; ctx.fillText("✦ Navidad en familia ✦", W / 2, H - 36);
+  return await new Promise((ok, mal) => c.toBlob((bl) => (bl ? ok(bl) : mal(new Error("No se ha podido crear la imagen."))), "image/png"));
+}
+function textoCarta(id) {
+  const p = persona(id);
+  const items = ordenar(itemsDe(id));
+  const lineas = items.map((it, i) => {
+    let l = `${i + 1}. ${it.texto}${it.fav ? " ★" : ""}`;
+    if (it.notas) l += `\n   ${it.notas}`;
+    if (enlaceSeguro(it.enlace)) l += `\n   ${enlaceSeguro(it.enlace)}`;
+    return l;
+  });
+  return `Queridos Reyes Magos:\n\n${lineas.join("\n") || "(Todavía no hay deseos)"}\n\n${p.nombre}\n\n— Ver todas las cartas: ${location.href.split("#")[0]}`;
+}
+function compartirCarta(id) {
+  if (capas.some((c) => c.tipo === "hoja")) return;
+  $("#avisos").textContent = "";
+  const p = persona(id);
+  const nombreArchivo = `carta-reyes-${p.nombre.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()}.png`;
+  let archivo = null, urlImg = null;
+  const vista = h("div", { class: "vista-previa" }, h("div", { class: "esqueleto", style: "width:100%;height:100%" }));
+  const bCompartir = h("button", { type: "button", class: "btn-granate", disabled: true, onclick: async () => {
+    try { await navigator.share({ files: [archivo], title: `Carta a los Reyes de ${p.nombre}`, text: `Carta a los Reyes de ${p.nombre} ✨` }); cerrarCapa(capa); }
+    catch (e) { if (e?.name !== "AbortError") { console.error(e); aviso("No se ha podido compartir. Prueba a descargarla.", { error: true }); } }
+  } }, icono("compartir"), "Compartir imagen");
+  const bDescargar = h("button", { type: "button", class: "btn-opcion", disabled: true, onclick: () => {
+    const a = h("a", { href: urlImg, download: nombreArchivo }); document.body.append(a); a.click(); a.remove();
+    aviso("Imagen descargada");
+  } }, icono("descargar"), "Descargar imagen");
+  const bEmail = h("button", { type: "button", class: "btn-opcion", onclick: () => {
+    location.href = `mailto:?subject=${encodeURIComponent(`Carta a los Reyes de ${p.nombre}`)}&body=${encodeURIComponent(textoCarta(id))}`;
+  } }, icono("email"), "Enviar por email");
+  const nota = h("p", { class: "pista-compartir" }, "Preparando la imagen…");
+  const hoja = h("div", { class: "hoja", role: "dialog", "aria-modal": "true", "aria-labelledby": "tituloCompartir" },
+    h("button", { class: "asa", type: "button", "aria-label": "Cerrar", onclick: () => cerrarCapa(capa) }),
+    h("button", { class: "cerrar-capa", type: "button", "aria-label": "Cerrar", onclick: () => cerrarCapa(capa) }, icono("cerrar")),
+    h("h2", { id: "tituloCompartir" }, id === estado.yo ? "Compartir mi carta" : `Compartir la carta de ${p.nombre}`),
+    vista, nota,
+    h("div", { class: "acciones-compartir" }, bCompartir, bDescargar, bEmail));
+  const fondo = h("div", { class: "fondo-capa hoja-fondo", onclick: (e) => { if (e.target === fondo) cerrarCapa(capa); } }, hoja);
+  document.body.append(fondo);
+  const movil = !matchMedia("(min-width: 640px)").matches;
+  hoja.animate(movil ? [{ transform: "translateY(100%)" }, { transform: "none" }] : [{ opacity: 0, transform: "scale(.96) translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: reducido() ? 1 : 340, easing: "cubic-bezier(.2,.8,.2,1)" });
+  fondo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+  arrastrable(hoja.querySelector(".asa"), hoja, () => cerrarCapa(capa));
+  const capa = {
+    tipo: "hoja", panel: hoja,
+    cerrar() {
+      hoja.animate(movil ? [{ transform: "none" }, { transform: "translateY(100%)" }] : [{ opacity: 1 }, { opacity: 0, transform: "scale(.97)" }], { duration: reducido() ? 1 : 240, easing: "ease-in", fill: "forwards" });
+      fondo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: "forwards" }).finished.then(() => { fondo.remove(); if (urlImg) URL.revokeObjectURL(urlImg); }, () => fondo.remove());
+    },
+  };
+  abrirCapa(capa);
+  generarImagenCarta(id).then((blob) => {
+    archivo = new File([blob], nombreArchivo, { type: "image/png" });
+    urlImg = URL.createObjectURL(blob);
+    vista.textContent = "";
+    vista.append(h("img", { src: urlImg, alt: `Imagen de la carta de ${p.nombre}` }));
+    const puedeCompartir = !!navigator.canShare?.({ files: [archivo] });
+    bCompartir.disabled = !puedeCompartir; bDescargar.disabled = false;
+    if (!puedeCompartir) bCompartir.classList.add("oculto");
+    nota.textContent = puedeCompartir
+      ? "Envíala por WhatsApp, Gmail o donde quieras."
+      : "Descárgala para adjuntarla en un correo o mensaje. «Enviar por email» abre tu correo con la lista escrita.";
+    (puedeCompartir ? bCompartir : bDescargar).focus({ preventScroll: true });
+  }).catch((e) => { console.error(e); nota.textContent = "No se ha podido crear la imagen. Puedes enviarla por email como texto."; vista.classList.add("oculto"); });
 }
 
 /* ---------- Render y conexión ---------- */
