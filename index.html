@@ -107,8 +107,9 @@ header{display:flex;align-items:flex-start;justify-content:space-between;gap:14p
 .persona:active{transform:scale(.97)}
 .persona .nombre{font-family:"Cormorant Garamond",serif;font-size:1.65rem;font-weight:700;line-height:1}
 .estado{font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.estado.si{background:rgba(87,190,140,.18);color:#9fe7c3}
-.estado.no{background:rgba(255,255,255,.1);color:#cfd3ea}
+.estado.terminada{background:rgba(87,190,140,.2);color:#9fe7c3}
+.estado.proceso{background:rgba(240,160,70,.2);color:#ffc98a}
+.estado.pendiente{background:rgba(255,255,255,.1);color:#cfd3ea}
 .resumen{margin:18px 0 0;color:var(--texto-claro)}
 .resumen b{color:var(--oro)}
 
@@ -201,7 +202,11 @@ button.deseo-cuerpo:hover .texto{text-decoration:underline;text-decoration-color
 .familia-resumen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;color:var(--texto-claro)}
 .familia-resumen b{color:var(--oro)}
 .barra{flex:1;min-width:160px;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
-.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--oro2),var(--oro));border-radius:99px;transition:width .6s var(--ease)}
+.barra{display:flex;gap:2px}
+.barra i{display:block;height:100%;border-radius:99px;transition:width .6s var(--ease)}
+.barra i.t{background:linear-gradient(90deg,#2f9466,#5cc78f)}
+.barra i.p{background:linear-gradient(90deg,#d9822b,#f0a64a)}
+.familia-resumen .en-proceso{color:#ffc98a;font-weight:700}
 .cartas-familia{display:grid;gap:18px;grid-template-columns:1fr;align-items:start}
 @media(min-width:760px){.cartas-familia{grid-template-columns:1fr 1fr}}
 .carta.pequena{padding:24px 20px 18px;animation:entrada .45s var(--ease) both}
@@ -209,8 +214,27 @@ button.deseo-cuerpo:hover .texto{text-decoration:underline;text-decoration-color
 .cabeza-carta{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .cabeza-carta .nombre{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:700;line-height:1;display:flex;align-items:center;gap:8px}
 .cuando{font-size:.82rem;color:var(--tinta-suave)}
-.carta .estado.si{background:rgba(47,107,79,.14);color:var(--verde)}
-.carta .estado.no{background:rgba(122,98,72,.14);color:var(--tinta-suave)}
+.carta .estado.terminada{background:rgba(47,107,79,.14);color:var(--verde)}
+.carta .estado.proceso{background:rgba(214,120,20,.14);color:#a85a0c}
+.carta .estado.pendiente{background:rgba(122,98,72,.14);color:var(--tinta-suave)}
+/* Barra de estado en Mi carta */
+.estado-carta{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;margin:0 0 18px;animation:entrada .35s var(--ease) both}
+.estado-carta.proceso{background:rgba(240,160,70,.14);border:1px solid rgba(214,120,20,.3)}
+.estado-carta.terminada{background:rgba(47,107,79,.1);border:1px solid rgba(47,107,79,.3)}
+.estado-texto{flex:1;min-width:0}
+.estado-texto b{display:block;font-size:.98rem}
+.estado-carta.proceso b{color:#8f4d0a}
+.estado-carta.terminada b{color:var(--verde)}
+.estado-texto small{display:block;color:var(--tinta-suave);font-size:.84rem;line-height:1.35;margin-top:1px}
+.punto-estado{width:12px;height:12px;border-radius:50%;background:#e8912e;flex:none;box-shadow:0 0 0 4px rgba(232,145,46,.22);animation:latido 1.8s ease-in-out infinite}
+@keyframes latido{50%{box-shadow:0 0 0 8px rgba(232,145,46,0)}}
+.sello-ok{width:30px;height:30px;border-radius:50%;background:#2f8a5f;color:#fff;display:grid;place-items:center;font-weight:900;flex:none;box-shadow:0 4px 10px -4px rgba(47,107,79,.8)}
+.btn-terminar{flex:none;border:0;border-radius:12px;padding:10px 14px;font-weight:800;color:#fff;background:linear-gradient(180deg,#3a9a6c,#2f7d57);box-shadow:0 6px 16px -8px rgba(47,125,87,.9);transition:filter .15s,transform .1s}
+.btn-terminar:hover{filter:brightness(1.08)}
+.btn-terminar:active{transform:scale(.96)}
+.btn-reabrir{flex:none;background:none;border:1px solid rgba(47,107,79,.35);color:var(--verde);border-radius:12px;padding:9px 12px;font-weight:800}
+.btn-reabrir:hover{background:rgba(47,107,79,.08)}
+@media(max-width:560px){.estado-carta{flex-wrap:wrap}.estado-texto{flex:1 1 calc(100% - 50px)}.btn-terminar,.btn-reabrir{flex:1 1 100%;padding:12px}}
 @media(max-width:520px){.cabeza-carta{flex-wrap:wrap;row-gap:8px}.cabeza-carta>div:nth-child(2){flex:1 1 calc(100% - 52px)!important}.cabeza-carta .estado{order:3;margin-left:50px}}
 .tu{font-family:"Nunito",sans-serif;font-size:.68rem;font-weight:800;color:var(--granate);letter-spacing:.06em;text-transform:uppercase}
 .insignia-nuevo{font-family:"Nunito",sans-serif;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#c23a4d,var(--granate));padding:3px 8px;border-radius:999px;box-shadow:0 4px 10px -4px rgba(154,35,53,.8)}
@@ -316,8 +340,11 @@ body.en-inicio #cuenta{display:none}
 .miembro .marco{position:relative}
 .miembro .avatar{width:56px;height:56px;font-size:1.7rem}
 .miembro .check{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:900;border:2px solid #1b2550}
-.miembro .check.si{background:#3fa877;color:#fff}
-.miembro .check.no{background:#59607f;color:#d7dcf3}
+.miembro .check.terminada{background:#3fa877;color:#fff}
+.miembro .check.proceso{background:#e8912e;color:#fff}
+.miembro .check.pendiente{background:#59607f;color:#d7dcf3}
+.miembro small.txt-terminada{color:#9fe7c3}
+.miembro small.txt-proceso{color:#ffc98a}
 .miembro small{font-weight:700;font-size:.72rem;color:var(--texto-claro);text-align:center;line-height:1.2}
 
 /* Compartir */
@@ -536,6 +563,17 @@ const estado = {
   instalar: null,
 };
 const itemsDe = (id) => (estado.datos?.[id]?.items || []);
+const finalizada = (id) => estado.datos?.[id]?.finalizada === true;
+/* pendiente: sin deseos · proceso: escribiendo · terminada: marcada como terminada */
+function estadoDe(id) { if (!itemsDe(id).length) return "pendiente"; return finalizada(id) ? "terminada" : "proceso"; }
+function recuento() { const r = { pendiente: 0, proceso: 0, terminada: 0 }; FAMILIA.forEach((p) => r[estadoDe(p.id)]++); return r; }
+function textoRecuento(r) {
+  const partes = [];
+  if (r.terminada) partes.push(`${r.terminada} ${r.terminada === 1 ? "terminada" : "terminadas"}`);
+  if (r.proceso) partes.push(`${r.proceso} en proceso`);
+  if (r.pendiente) partes.push(`${r.pendiente} ${r.pendiente === 1 ? "pendiente" : "pendientes"}`);
+  return partes.join(" · ");
+}
 const ordenar = (items) => [...items].sort((a, b) => (b.fav === true) - (a.fav === true) || (a.creado || 0) - (b.creado || 0));
 
 /* ---------- Fotos ---------- */
@@ -613,6 +651,7 @@ function crearStoreLocal(codigo) {
     escuchar(cb) { oyentes.add(cb); setTimeout(() => cb(structuredClone(memoria)), 350); return () => oyentes.delete(cb); },
     guardar: (id, items) => escribir(id, { items, actualizado: Date.now() }),
     guardarFoto: (id, foto, items) => escribir(id, { items, foto }),
+    guardarEstado: (id, fin, items) => escribir(id, { items, finalizada: fin, actualizado: Date.now() }),
   };
 }
 let dbFirebase = null;
@@ -631,21 +670,24 @@ async function crearStoreFirebase(codigo) {
         const out = {};
         snap.forEach((d) => {
           const v = d.data({ serverTimestamps: "estimate" });
-          out[d.id] = { items: Array.isArray(v.items) ? v.items : [], actualizado: v.actualizado?.toMillis?.() ?? null, foto: v.foto || "" };
+          out[d.id] = { items: Array.isArray(v.items) ? v.items : [], actualizado: v.actualizado?.toMillis?.() ?? null, foto: v.foto || "", finalizada: v.finalizada === true };
         });
         cb(out, { desdeCache: snap.metadata.fromCache, vacio: snap.empty });
       }, alFallar);
     },
     guardar: (id, items) => FB.setDoc(FB.doc(col, id), { items, actualizado: FB.serverTimestamp() }, { merge: true }),
     guardarFoto: (id, foto, items) => FB.setDoc(FB.doc(col, id), { items, foto }, { merge: true }),
+    guardarEstado: (id, fin, items) => FB.setDoc(FB.doc(col, id), { items, finalizada: fin, actualizado: FB.serverTimestamp() }, { merge: true }),
   };
 }
 
 /* Guardado optimista: la interfaz cambia al instante y Firebase sincroniza detrás */
 function guardarItems(items) {
-  estado.datos[estado.yo] = { ...(estado.datos[estado.yo] || {}), items, actualizado: Date.now() };
+  const reabrir = !items.length && finalizada(estado.yo);
+  estado.datos[estado.yo] = { ...(estado.datos[estado.yo] || {}), items, actualizado: Date.now(), ...(reabrir ? { finalizada: false } : {}) };
   pintarListaPropia();
-  return estado.store.guardar(estado.yo, items).catch((e) => {
+  const op = reabrir ? estado.store.guardarEstado(estado.yo, false, items) : estado.store.guardar(estado.yo, items);
+  return op.catch((e) => {
     console.error(e);
     aviso("No se ha podido guardar. Revisa la conexión e inténtalo otra vez.", { error: true });
   });
@@ -819,7 +861,9 @@ function pantallaCargando() {
 
 function estadoPill(id, enCarta) {
   const n = itemsDe(id).length;
-  return h("span", { class: "estado " + (n ? "si" : "no") }, n ? `Carta escrita · ${n} ${n === 1 ? "deseo" : "deseos"}` : (enCarta ? "Aún no ha escrito" : "Pendiente"));
+  const e = estadoDe(id);
+  if (e === "pendiente") return h("span", { class: "estado pendiente" }, enCarta ? "Aún no ha escrito" : "Pendiente");
+  return h("span", { class: "estado " + e }, e === "terminada" ? "✓ Terminada" : "En proceso", ` · ${n} ${n === 1 ? "deseo" : "deseos"}`);
 }
 function avisoPrueba() {
   if (!MODO_PRUEBA) return null;
@@ -830,7 +874,7 @@ function pantallaQuienEres() {
   document.body.classList.remove("con-nav", "con-fab", "en-inicio"); pararReloj();
   const app = $("#app");
   app.textContent = "";
-  const hechas = FAMILIA.filter((p) => itemsDe(p.id).length).length;
+  const r = recuento();
   app.append(h("section", { class: "panel centro entrada" },
     avisoPrueba(),
     h("h2", { class: "subtitulo" }, "¿Quién eres?"),
@@ -838,7 +882,7 @@ function pantallaQuienEres() {
     h("div", { class: "personas" }, FAMILIA.map((p, i) =>
       h("button", { class: "persona", type: "button", style: `animation-delay:${i * 60}ms`, onclick: () => { estado.yo = p.id; ls.set("reyes-yo", p.id); estado.vista = "inicio"; vibrar(); render(); } },
         avatar(p, "grande"), h("span", { class: "nombre" }, p.nombre), estadoPill(p.id)))),
-    h("p", { class: "resumen" }, h("b", {}, `${hechas} de ${FAMILIA.length}`), " cartas escritas")));
+    h("p", { class: "resumen" }, h("b", {}, `${r.terminada} de ${FAMILIA.length}`), " cartas terminadas", r.proceso ? ` · ${r.proceso} en proceso` : "")));
 }
 
 function pantallaPrincipal() {
@@ -915,27 +959,28 @@ function pararReloj() { if (relojId) { clearInterval(relojId); relojId = null; }
 
 function construirAccesos() {
   const mios = itemsDe(estado.yo).length;
-  const hechas = FAMILIA.filter((x) => itemsDe(x.id).length).length;
   const novedades = FAMILIA.filter((x) => esNuevo(x.id)).length;
   return h("section", { class: "accesos", id: "inicioAccesos" },
     h("button", { class: "acceso mia", type: "button", onclick: () => irA("mia") },
       h("span", { class: "ico-grande" }, icono("carta")),
-      h("span", {}, h("b", {}, "Mi carta"), h("small", {}, mios ? `${mios} ${mios === 1 ? "deseo" : "deseos"} · Toca para editarla` : "Aún está en blanco · ¡Empieza a pedir!")),
+      h("span", {}, h("b", {}, "Mi carta"), h("small", {}, mios ? `${mios} ${mios === 1 ? "deseo" : "deseos"} · ${finalizada(estado.yo) ? "Terminada ✓" : "En proceso"}` : "Aún está en blanco · ¡Empieza a pedir!")),
       h("span", { class: "flecha-acceso" }, icono("flecha"))),
     h("button", { class: "acceso fam", type: "button", onclick: () => irA("familia") },
       h("span", { class: "ico-grande" }, icono("familia")),
       h("span", {}, h("b", {}, "Cartas de la familia", novedades ? h("span", { class: "insignia-nuevo" }, novedades === 1 ? "1 nueva" : `${novedades} nuevas`) : null),
-        h("small", {}, `${hechas} de ${FAMILIA.length} cartas escritas`)),
+        h("small", {}, textoRecuento(recuento()))),
       h("span", { class: "flecha-acceso" }, icono("flecha"))));
 }
 function construirFamiliaInicio() {
   const fila = h("div", { class: "fila-familia" }, FAMILIA.map((x) => {
     const n = itemsDe(x.id).length;
-    return h("button", { class: "miembro", type: "button", "aria-label": `${x.nombre}: ${n ? n + " deseos" : "pendiente"}`,
+    const e = estadoDe(x.id);
+    const etiqueta = { pendiente: "Pendiente", proceso: "En proceso", terminada: "Terminada" }[e];
+    return h("button", { class: "miembro", type: "button", "aria-label": `${x.nombre}: ${etiqueta}${n ? ", " + n + " deseos" : ""}`,
         onclick: (e) => { if (x.id === estado.yo) irA("mia"); else if (n) abrirCarta(x.id, e.currentTarget.querySelector(".avatar")); else irA("familia"); } },
-      h("span", { class: "marco" }, avatar(x), h("span", { class: "check " + (n ? "si" : "no"), "aria-hidden": "true" }, n ? "✓" : "…")),
+      h("span", { class: "marco" }, avatar(x), h("span", { class: "check " + e, "aria-hidden": "true" }, e === "pendiente" ? "…" : "✓")),
       x.id === estado.yo ? "Tú" : x.nombre,
-      h("small", {}, n ? `${n} ${n === 1 ? "deseo" : "deseos"}` : "Pendiente"));
+      h("small", { class: "txt-" + e }, etiqueta));
   }));
   return h("section", { class: "panel familia-inicio entrada", id: "inicioFamilia", style: "animation-delay:.1s" }, h("h3", {}, "La familia"), fila);
 }
@@ -987,7 +1032,42 @@ function pintarInicio() {
 }
 
 /* ---- Mi carta ---- */
-let refLista = null, refPerfil = null, refContador = null, refPieMio = null, ultimoAnadido = null;
+let refLista = null, refPerfil = null, refContador = null, refPieMio = null, refEstadoCarta = null, ultimoAnadido = null;
+function pintarEstadoCarta() {
+  if (!refEstadoCarta?.isConnected) return;
+  refEstadoCarta.textContent = "";
+  const e = estadoDe(estado.yo);
+  if (e === "pendiente") return;
+  if (e === "proceso") {
+    refEstadoCarta.append(h("div", { class: "estado-carta proceso" },
+      h("span", { class: "punto-estado", "aria-hidden": "true" }),
+      h("div", { class: "estado-texto" }, h("b", {}, "Tu carta está en proceso"), h("small", {}, "Cuando acabes, márcala como terminada para que la familia lo sepa.")),
+      h("button", { type: "button", class: "btn-terminar", onclick: (ev) => marcarTerminada(true, ev.currentTarget) }, "✓ He terminado")));
+  } else {
+    refEstadoCarta.append(h("div", { class: "estado-carta terminada" },
+      h("span", { class: "sello-ok", "aria-hidden": "true" }, "✓"),
+      h("div", { class: "estado-texto" }, h("b", {}, "¡Carta terminada!"), h("small", {}, "Puedes seguir editándola si cambias de idea.")),
+      h("button", { type: "button", class: "btn-reabrir", onclick: () => marcarTerminada(false) }, "Reabrir")));
+  }
+}
+function marcarTerminada(fin, boton) {
+  const items = itemsDe(estado.yo);
+  if (!items.length) return;
+  const anterior = estado.datos[estado.yo];
+  estado.datos[estado.yo] = { ...(anterior || {}), finalizada: fin, actualizado: Date.now() };
+  pintarEstadoCarta(); pintarCabecera();
+  if (fin) {
+    vibrar(25);
+    if (boton) { const r = boton.getBoundingClientRect(); chispas(r.left + r.width / 2, r.top + r.height / 2); }
+    aviso("¡Carta terminada! Los Reyes ya pueden leerla 🐫");
+  } else aviso("Carta reabierta: aparecerá como «en proceso»");
+  estado.store.guardarEstado(estado.yo, fin, items).catch((e) => {
+    console.error(e);
+    estado.datos[estado.yo] = anterior;
+    pintarEstadoCarta();
+    aviso("No se ha podido guardar. Revisa la conexión e inténtalo otra vez.", { error: true });
+  });
+}
 function pintarMiCarta() {
   const p = persona(estado.yo);
   const cont = $("#contenido");
@@ -995,8 +1075,10 @@ function pintarMiCarta() {
   refPerfil = h("div", { class: "perfil" });
   refLista = h("div");
   refContador = h("p", { class: "contador" });
+  refEstadoCarta = h("div");
   cont.append(h("article", { class: "carta" },
     refPerfil,
+    refEstadoCarta,
     h("p", { class: "saludo" }, "Queridos Reyes Magos:"),
     h("p", { class: "intro" }, "Este año me he portado bastante bien, así que os escribo lo que me haría ilusión encontrar el día 6."),
     refContador,
@@ -1054,6 +1136,7 @@ function cambiarFoto(foto) {
 function pintarListaPropia() {
   if (!refLista?.isConnected) return;
   refLista.textContent = "";
+  pintarEstadoCarta();
   const items = ordenar(itemsDe(estado.yo));
   refContador.textContent = items.length ? `${items.length} ${items.length === 1 ? "deseo" : "deseos"}` : "";
   if (refPieMio) {
@@ -1230,11 +1313,12 @@ function pintarFamilia() {
   const cont = $("#contenido");
   if (!cont || estado.vista !== "familia") return;
   cont.textContent = "";
-  const hechas = FAMILIA.filter((p) => itemsDe(p.id).length).length;
+  const r = recuento();
   cont.append(h("div", { class: "familia-resumen" },
-    h("span", {}, h("b", {}, `${hechas} de ${FAMILIA.length}`), " cartas escritas"),
-    h("div", { class: "barra", role: "progressbar", "aria-label": "Cartas escritas", "aria-valuemin": "0", "aria-valuemax": String(FAMILIA.length), "aria-valuenow": String(hechas) },
-      h("i", { style: `width:${(hechas / FAMILIA.length) * 100}%` }))));
+    h("span", {}, h("b", {}, `${r.terminada} de ${FAMILIA.length}`), " terminadas", r.proceso ? h("span", { class: "en-proceso" }, ` · ${r.proceso} en proceso`) : null),
+    h("div", { class: "barra", role: "progressbar", "aria-label": "Cartas terminadas", "aria-valuemin": "0", "aria-valuemax": String(FAMILIA.length), "aria-valuenow": String(r.terminada) },
+      h("i", { class: "t", style: `width:${(r.terminada / FAMILIA.length) * 100}%` }),
+      h("i", { class: "p", style: `width:${(r.proceso / FAMILIA.length) * 100}%` }))));
   const orden = [...FAMILIA].sort((a, b) => (a.id === estado.yo) - (b.id === estado.yo));
   cont.append(h("div", { class: "cartas-familia" }, orden.map((p, n) => {
     const items = ordenar(itemsDe(p.id));
@@ -1277,7 +1361,8 @@ function contenidoCarta(id) {
       avatar(p, "grande"),
       h("div", {},
         h("h2", { class: "nombre-grande", id: "tituloCarta", style: "margin:0" }, "Carta de " + p.nombre),
-        estado.datos?.[id]?.actualizado ? h("div", { class: "cuando" }, "Actualizada " + cuando(estado.datos[id].actualizado)) : null)),
+        estado.datos?.[id]?.actualizado ? h("div", { class: "cuando" }, "Actualizada " + cuando(estado.datos[id].actualizado)) : null,
+        h("div", { style: "margin-top:8px" }, estadoPill(id, true)))),
     h("p", { class: "saludo" }, "Queridos Reyes Magos:"),
     items.length ? h("ol", { class: "deseos" }, items.map((it, i) => filaDeseo(it, i, false))) : h("p", { class: "vacio" }, "Esta carta se ha quedado en blanco."),
     h("div", { class: "firma" }, p.nombre),
@@ -1406,7 +1491,12 @@ async function generarImagenCarta(id) {
   else { ctx.fillStyle = "#fff"; ctx.font = '700 70px "Cormorant Garamond", Georgia, serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(inicial(p), ax + ar, ay + ar + 4); }
   ctx.restore(); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   ctx.strokeStyle = "rgba(154,35,53,.4)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(ax + ar, ay + ar, ar + 6, 0, 7); ctx.stroke();
-  ctx.fillStyle = "#3a2a1c"; ctx.font = F.titulo; ctx.fillText("Carta de " + p.nombre, ax + ar * 2 + 30, ay + ar + 22);
+  ctx.fillStyle = "#3a2a1c"; ctx.font = F.titulo; ctx.fillText("Carta de " + p.nombre, ax + ar * 2 + 30, ay + ar + 10);
+  if (items.length) {
+    const fin = finalizada(id);
+    ctx.font = F.peq; ctx.letterSpacing = "3px"; ctx.fillStyle = fin ? "#2f6b4f" : "#b0600f";
+    ctx.fillText(fin ? "✓ CARTA TERMINADA" : "EN PROCESO", ax + ar * 2 + 32, ay + ar + 52); ctx.letterSpacing = "0px";
+  }
   // Saludo
   ctx.fillStyle = "#9a2335"; ctx.font = F.saludo; ctx.fillText("Queridos Reyes Magos:", px + IN - 20, py + 300);
   // Deseos
@@ -1522,7 +1612,7 @@ async function conectar() {
     // Con caché vacía y sin respuesta del servidor aún, esperamos (así un código incorrecto no muestra una familia vacía)
     if (primeraCarga && meta.desdeCache && meta.vacio && navigator.onLine) return;
     clearTimeout(temporizador);
-    const mioAntes = JSON.stringify(itemsDe(estado.yo));
+    const mioAntes = JSON.stringify(itemsDe(estado.yo)) + finalizada(estado.yo);
     const fotoAntes = fotoDe(estado.yo);
     estado.datos = datos;
     if (primeraCarga) { primeraCarga = false; render(); return; }
@@ -1533,7 +1623,7 @@ async function conectar() {
     if (estado.vista === "familia") { if (!modalActual) pintarFamilia(); }
     else if (estado.vista === "inicio") refrescarInicio();
     else {
-      if (JSON.stringify(itemsDe(estado.yo)) !== mioAntes) pintarListaPropia();
+      if (JSON.stringify(itemsDe(estado.yo)) + finalizada(estado.yo) !== mioAntes) pintarListaPropia();
       if (fotoDe(estado.yo) !== fotoAntes && !fotoProcesando) pintarPerfil();
     }
   }, (err) => {
@@ -1592,7 +1682,7 @@ setInterval(() => {
 /* ---------- Actualización automática ----------
    Al abrir la app (y al volver a ella) se comprueba si hay una versión nueva publicada.
    Si la hay, se carga sola con una dirección nueva para saltarse la caché del móvil. */
-const VERSION = "20261202-122430";
+const VERSION = "20261202-151714";
 function irAVersion(v) { const url = new URL(location.href); url.searchParams.set("v", v); location.replace(url.href); }
 async function comprobarVersion() {
   if (location.protocol === "file:" || !navigator.onLine) return;
