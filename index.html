@@ -809,7 +809,7 @@ function abrirMenu(btn) {
   opciones.push(h("button", { role: "menuitem", type: "button", onclick: () => { cerrarCapa(capa); compartir(); } }, icono("compartir"), "Invitar a la familia"));
   if (!esApp()) opciones.push(h("button", { role: "menuitem", type: "button", onclick: () => { cerrarCapa(capa); instalar(); } }, icono("instalar"), "Instalar en el móvil"));
   opciones.push(h("hr"));
-  opciones.push(h("button", { role: "menuitem", type: "button", onclick: () => { cerrarCapa(capa); salir(); } }, icono("salir"), "Cambiar de familia (otro código)"));
+  opciones.push(h("button", { role: "menuitem", type: "button", onclick: () => { cerrarCapa(capa); salir(); } }, icono("salir"), "Salir"));
   const menu = h("div", { class: "menu", role: "menu" }, opciones);
   btn.parentElement.append(menu);
   btn.setAttribute("aria-expanded", "true");
@@ -1740,7 +1740,7 @@ setInterval(() => {
 /* ---------- Actualización automática ----------
    Al abrir la app (y al volver a ella) se comprueba si hay una versión nueva publicada.
    Si la hay, se carga sola con una dirección nueva para saltarse la caché del móvil. */
-const VERSION = "20261202-164140";
+const VERSION = "20261202-164711";
 function irAVersion(v) { const url = new URL(location.href); url.searchParams.set("v", v); location.replace(url.href); }
 async function comprobarVersion() {
   if (location.protocol === "file:" || !navigator.onLine) return;
