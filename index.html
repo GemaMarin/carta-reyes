@@ -471,12 +471,29 @@ const firebaseConfig = {
   appId: "1:1080152831583:web:056b514741c7a644a50dea"
 };
 
-const FAMILIA = [
-  { id: "papa",  nombre: "Papá",  color: "#2f6b4f" },
-  { id: "mama",  nombre: "Mamá",  color: "#9a2335" },
-  { id: "julia", nombre: "Julia", color: "#3b5ba5" },
-  { id: "gema",  nombre: "Gema",  color: "#b8742a" },
-];
+/* Familias: la clave es la huella SHA-256 del código (el código en sí no aparece en la web).
+   Para añadir una familia: calcular la huella de su código, añadir sus miembros aquí y su código en las reglas. */
+const FAMILIAS = {
+  "d0e2e6a037a3bae5a3b3f07af8a199623d2fb7c958747f0b51c95004a0881ffe": { id: "f1", miembros: [
+    { id: "papa",  nombre: "Papá",  color: "#2f6b4f" },
+    { id: "mama",  nombre: "Mamá",  color: "#9a2335" },
+    { id: "julia", nombre: "Julia", color: "#3b5ba5" },
+    { id: "gema",  nombre: "Gema",  color: "#b8742a" },
+  ] },
+  "95d78c39c83bf5a439802bfa7e41def9bb2e886ca3a18fc96bae1a2d69c000fe": { id: "f2", miembros: [
+    { id: "papa",    nombre: "Papá",    color: "#2f6b4f" },
+    { id: "mama",    nombre: "Mamá",    color: "#9a2335" },
+    { id: "pedro",   nombre: "Pedro",   color: "#2f6fa8" },
+    { id: "violeta", nombre: "Violeta", color: "#7b4fa8" },
+  ] },
+};
+let FAMILIA = [];
+let familiaId = null;
+async function huella(texto) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const claveYo = () => "reyes-yo-" + familiaId;
 const MAX_DESEOS = 50;
 const VISTA_PREVIA = 3;
 const MODO_PRUEBA = !firebaseConfig.apiKey || firebaseConfig.apiKey === "PEGA_AQUI";
@@ -562,7 +579,7 @@ const esApp = () => matchMedia("(display-mode: standalone)").matches || navigato
 /* ---------- Estado ---------- */
 const estado = {
   codigo: normalizarCodigo(ls.get("reyes-codigo")),
-  yo: ls.get("reyes-yo"),
+  yo: null,
   datos: null,
   vista: "inicio",
   store: null,
@@ -615,8 +632,10 @@ function prepararFoto(archivo) {
 }
 
 /* ---------- "Nuevo": cartas actualizadas desde que las viste ---------- */
-const claveVisto = () => "reyes-visto-" + estado.yo;
-function vistos() { try { return JSON.parse(ls.get(claveVisto()) || "{}"); } catch { return {}; } }
+const claveVisto = () => "reyes-visto-" + familiaId + "-" + estado.yo;
+function vistos() {
+  try { return JSON.parse(ls.get(claveVisto()) || (familiaId === "f1" ? ls.get("reyes-visto-" + estado.yo) : null) || "{}"); } catch { return {}; }
+}
 function marcarVisto(id) { const v = vistos(); v[id] = Date.now(); ls.set(claveVisto(), JSON.stringify(v)); }
 function esNuevo(id) {
   if (id === estado.yo || !itemsDe(id).length) return false;
@@ -804,11 +823,11 @@ function abrirMenu(btn) {
   abrirCapa(capa);
   menu.querySelector("button")?.focus({ preventScroll: true });
 }
-function cambiarPersona() { estado.yo = null; ls.del("reyes-yo"); render(); }
+function cambiarPersona() { estado.yo = null; ls.del(claveYo()); render(); }
 function salir() {
   estado.desuscribir?.(); estado.desuscribir = null;
   estado.codigo = ""; estado.yo = null; estado.datos = null;
-  ls.del("reyes-codigo"); ls.del("reyes-yo");
+  ls.del("reyes-codigo"); ls.del(claveYo()); ls.del("reyes-yo");
   render();
 }
 async function compartir() {
@@ -851,7 +870,7 @@ function pantallaCodigo(mensaje) {
   } }, input, btn, err);
   app.append(h("section", { class: "panel codigo centro entrada" },
     h("h2", { class: "subtitulo" }, "Bienvenidos a la carta familiar"),
-    h("p", { class: "ayuda" }, MODO_PRUEBA ? "Modo prueba: vale cualquier código." : "Escribe el código de la familia. Solo hace falta la primera vez."),
+    h("p", { class: "ayuda" }, MODO_PRUEBA ? "Modo prueba: usa el código de una familia (o cualquiera para la primera)." : "Escribe el código de tu familia. Solo hace falta la primera vez."),
     form));
   if (matchMedia("(pointer: fine)").matches) setTimeout(() => input.focus(), 50);
 }
@@ -887,7 +906,7 @@ function pantallaQuienEres() {
     h("h2", { class: "subtitulo" }, "¿Quién eres?"),
     h("p", { class: "ayuda" }, "Elige tu nombre para escribir tu carta y ver las de los demás."),
     h("div", { class: "personas" }, FAMILIA.map((p, i) =>
-      h("button", { class: "persona", type: "button", style: `animation-delay:${i * 60}ms`, onclick: () => { estado.yo = p.id; ls.set("reyes-yo", p.id); estado.vista = "inicio"; vibrar(); render(); } },
+      h("button", { class: "persona", type: "button", style: `animation-delay:${i * 60}ms`, onclick: () => { estado.yo = p.id; ls.set(claveYo(), p.id); estado.vista = "inicio"; vibrar(); render(); } },
         avatar(p, "grande"), h("span", { class: "nombre" }, p.nombre), estadoPill(p.id)))),
     h("p", { class: "resumen" }, h("b", {}, `${r.terminada} de ${FAMILIA.length}`), " cartas terminadas", r.proceso ? ` · ${r.proceso} en proceso` : "")));
 }
@@ -1627,6 +1646,19 @@ async function conectar() {
   const temporizador = setTimeout(() => {
     if (!estado.datos) pantallaCodigo("Está tardando mucho. Comprueba la conexión a internet y vuelve a intentarlo.");
   }, 15000);
+  let fam = null;
+  try { fam = FAMILIAS[await huella(estado.codigo)]; } catch (e) { console.error(e); }
+  if (!fam && MODO_PRUEBA) fam = Object.values(FAMILIAS)[0];
+  if (!fam) {
+    clearTimeout(temporizador);
+    estado.codigo = ""; ls.del("reyes-codigo");
+    pantallaCodigo("Ese código no es correcto. Revisa que esté bien escrito.");
+    return;
+  }
+  FAMILIA = fam.miembros; familiaId = fam.id;
+  estado.yo = ls.get(claveYo()) ?? (familiaId === "f1" ? ls.get("reyes-yo") : null);
+  if (!persona(estado.yo)) estado.yo = null;
+  else ls.set(claveYo(), estado.yo);
   try {
     estado.store = MODO_PRUEBA ? crearStoreLocal(estado.codigo) : await crearStoreFirebase(estado.codigo);
   } catch (e) {
@@ -1708,7 +1740,7 @@ setInterval(() => {
 /* ---------- Actualización automática ----------
    Al abrir la app (y al volver a ella) se comprueba si hay una versión nueva publicada.
    Si la hay, se carga sola con una dirección nueva para saltarse la caché del móvil. */
-const VERSION = "20261202-161155";
+const VERSION = "20261202-162122";
 function irAVersion(v) { const url = new URL(location.href); url.searchParams.set("v", v); location.replace(url.href); }
 async function comprobarVersion() {
   if (location.protocol === "file:" || !navigator.onLine) return;
