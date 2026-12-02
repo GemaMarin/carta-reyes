@@ -281,6 +281,8 @@ body.sin-scroll{overflow:hidden}
 .campo input:focus,.campo textarea:focus{outline:none;border-color:var(--granate);box-shadow:0 0 0 3px rgba(154,35,53,.15)}
 .campo .pista{font-size:.8rem;color:var(--tinta-suave);margin-top:5px}
 .campo.con-error input{border-color:var(--granate);box-shadow:0 0 0 3px rgba(154,35,53,.15)}
+.campo.con-error .pista{color:var(--granate);font-weight:700}
+.error-hoja{background:rgba(154,35,53,.1);border:1px solid rgba(154,35,53,.35);color:#7d1a2a;font-weight:800;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:.92rem}
 .interruptor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(241,196,107,.16);border:1px solid rgba(217,164,65,.35);margin-bottom:18px;cursor:pointer}
 .interruptor b{display:block;font-weight:800}
 .interruptor small{color:var(--tinta-suave)}
@@ -469,12 +471,29 @@ const firebaseConfig = {
   appId: "1:1080152831583:web:056b514741c7a644a50dea"
 };
 
-const FAMILIA = [
-  { id: "papa",  nombre: "Papá",  color: "#2f6b4f" },
-  { id: "mama",  nombre: "Mamá",  color: "#9a2335" },
-  { id: "julia", nombre: "Julia", color: "#3b5ba5" },
-  { id: "gema",  nombre: "Gema",  color: "#b8742a" },
-];
+/* Familias: la clave es la huella SHA-256 del código (el código en sí no aparece en la web).
+   Para añadir una familia: calcular la huella de su código, añadir sus miembros aquí y su código en las reglas. */
+const FAMILIAS = {
+  "d0e2e6a037a3bae5a3b3f07af8a199623d2fb7c958747f0b51c95004a0881ffe": { id: "f1", miembros: [
+    { id: "papa",  nombre: "Papá",  color: "#2f6b4f" },
+    { id: "mama",  nombre: "Mamá",  color: "#9a2335" },
+    { id: "julia", nombre: "Julia", color: "#3b5ba5" },
+    { id: "gema",  nombre: "Gema",  color: "#b8742a" },
+  ] },
+  "95d78c39c83bf5a439802bfa7e41def9bb2e886ca3a18fc96bae1a2d69c000fe": { id: "f2", miembros: [
+    { id: "papa",    nombre: "Papá",    color: "#2f6b4f" },
+    { id: "mama",    nombre: "Mamá",    color: "#9a2335" },
+    { id: "pedro",   nombre: "Pedro",   color: "#2f6fa8" },
+    { id: "violeta", nombre: "Violeta", color: "#7b4fa8" },
+  ] },
+};
+let FAMILIA = [];
+let familiaId = null;
+async function huella(texto) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const claveYo = () => "reyes-yo-" + familiaId;
 const MAX_DESEOS = 50;
 const VISTA_PREVIA = 3;
 const MODO_PRUEBA = !firebaseConfig.apiKey || firebaseConfig.apiKey === "PEGA_AQUI";
@@ -531,8 +550,13 @@ const inicial = (p) => p.nombre.normalize("NFD").replace(/[̀-ͯ]/g, "").charAt(
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const limpiar = (s, max) => String(s ?? "").trim().slice(0, max);
 function enlaceSeguro(url) {
-  url = limpiar(url, 500);
+  url = String(url ?? "").trim();
   if (!url) return "";
+  // Si se pega un texto compartido ("Mira esto: Bolso XYZ https://amzn.eu/abc"), nos quedamos con el enlace
+  const dentro = url.match(/https?:\/\/[^\s<>"']+/i);
+  if (dentro) url = dentro[0].replace(/[.,;:!?)\]»”]+$/, "");
+  else if (/\s/.test(url)) { const w = url.match(/(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/[^\s]*)?/i); if (!w) return ""; url = w[0]; }
+  url = url.slice(0, 500);
   if (!/^https?:\/\//i.test(url)) url = "https://" + url;
   try { const u = new URL(url); return (u.protocol === "https:" || u.protocol === "http:") && u.hostname.includes(".") ? u.href : ""; } catch { return ""; }
 }
@@ -555,7 +579,7 @@ const esApp = () => matchMedia("(display-mode: standalone)").matches || navigato
 /* ---------- Estado ---------- */
 const estado = {
   codigo: normalizarCodigo(ls.get("reyes-codigo")),
-  yo: ls.get("reyes-yo"),
+  yo: null,
   datos: null,
   vista: "inicio",
   store: null,
@@ -608,8 +632,10 @@ function prepararFoto(archivo) {
 }
 
 /* ---------- "Nuevo": cartas actualizadas desde que las viste ---------- */
-const claveVisto = () => "reyes-visto-" + estado.yo;
-function vistos() { try { return JSON.parse(ls.get(claveVisto()) || "{}"); } catch { return {}; } }
+const claveVisto = () => "reyes-visto-" + familiaId + "-" + estado.yo;
+function vistos() {
+  try { return JSON.parse(ls.get(claveVisto()) || (familiaId === "f1" ? ls.get("reyes-visto-" + estado.yo) : null) || "{}"); } catch { return {}; }
+}
 function marcarVisto(id) { const v = vistos(); v[id] = Date.now(); ls.set(claveVisto(), JSON.stringify(v)); }
 function esNuevo(id) {
   if (id === estado.yo || !itemsDe(id).length) return false;
@@ -797,11 +823,11 @@ function abrirMenu(btn) {
   abrirCapa(capa);
   menu.querySelector("button")?.focus({ preventScroll: true });
 }
-function cambiarPersona() { estado.yo = null; ls.del("reyes-yo"); render(); }
+function cambiarPersona() { estado.yo = null; ls.del(claveYo()); render(); }
 function salir() {
   estado.desuscribir?.(); estado.desuscribir = null;
   estado.codigo = ""; estado.yo = null; estado.datos = null;
-  ls.del("reyes-codigo"); ls.del("reyes-yo");
+  ls.del("reyes-codigo"); ls.del(claveYo()); ls.del("reyes-yo");
   render();
 }
 async function compartir() {
@@ -844,7 +870,7 @@ function pantallaCodigo(mensaje) {
   } }, input, btn, err);
   app.append(h("section", { class: "panel codigo centro entrada" },
     h("h2", { class: "subtitulo" }, "Bienvenidos a la carta familiar"),
-    h("p", { class: "ayuda" }, MODO_PRUEBA ? "Modo prueba: vale cualquier código." : "Escribe el código de la familia. Solo hace falta la primera vez."),
+    h("p", { class: "ayuda" }, MODO_PRUEBA ? "Modo prueba: usa el código de una familia (o cualquiera para la primera)." : "Escribe el código de tu familia. Solo hace falta la primera vez."),
     form));
   if (matchMedia("(pointer: fine)").matches) setTimeout(() => input.focus(), 50);
 }
@@ -880,7 +906,7 @@ function pantallaQuienEres() {
     h("h2", { class: "subtitulo" }, "¿Quién eres?"),
     h("p", { class: "ayuda" }, "Elige tu nombre para escribir tu carta y ver las de los demás."),
     h("div", { class: "personas" }, FAMILIA.map((p, i) =>
-      h("button", { class: "persona", type: "button", style: `animation-delay:${i * 60}ms`, onclick: () => { estado.yo = p.id; ls.set("reyes-yo", p.id); estado.vista = "inicio"; vibrar(); render(); } },
+      h("button", { class: "persona", type: "button", style: `animation-delay:${i * 60}ms`, onclick: () => { estado.yo = p.id; ls.set(claveYo(), p.id); estado.vista = "inicio"; vibrar(); render(); } },
         avatar(p, "grande"), h("span", { class: "nombre" }, p.nombre), estadoPill(p.id)))),
     h("p", { class: "resumen" }, h("b", {}, `${r.terminada} de ${FAMILIA.length}`), " cartas terminadas", r.proceso ? ` · ${r.proceso} en proceso` : "")));
 }
@@ -1214,10 +1240,28 @@ function abrirFormulario(item, origen) {
   const campoTexto = h("div", { class: "campo" }, h("label", { for: "fTexto" }, "¿Qué te gustaría?"), iTexto);
   const pistaEnlace = h("div", { class: "pista" });
   const campoEnlace = h("div", { class: "campo" }, h("label", { for: "fEnlace" }, "Enlace"), iEnlace, pistaEnlace);
+  const errorGuardar = h("div", { class: "error-hoja oculto", role: "alert" });
+  const MSG_ENLACE = "El enlace no es válido. Pega la dirección de la web (por ejemplo https://www.amazon.es/…) o deja el campo vacío.";
+  function errorEnlace() {
+    campoEnlace.classList.add("con-error");
+    pistaEnlace.textContent = MSG_ENLACE;
+    errorGuardar.textContent = "⚠️ No se ha guardado: revisa el enlace.";
+    errorGuardar.classList.remove("oculto");
+    vibrar(40);
+    if (!reducido()) campoEnlace.animate([{ transform: "none" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(-5px)" }, { transform: "none" }], { duration: 380 });
+    campoEnlace.scrollIntoView({ behavior: reducido() ? "auto" : "smooth", block: "center" });
+    iEnlace.focus({ preventScroll: true });
+  }
   iEnlace.addEventListener("input", () => {
     campoEnlace.classList.remove("con-error");
+    errorGuardar.classList.add("oculto");
     const v = iEnlace.value.trim();
-    pistaEnlace.textContent = v && enlaceSeguro(v) ? "Se verá como: " + dominio(enlaceSeguro(v)) : "";
+    pistaEnlace.textContent = v && enlaceSeguro(v) ? "✓ Se abrirá en: " + dominio(enlaceSeguro(v)) : "";
+  });
+  // Al salir del campo ya avisamos, sin esperar a pulsar Guardar
+  iEnlace.addEventListener("blur", () => {
+    const v = iEnlace.value.trim();
+    if (v && !enlaceSeguro(v)) { campoEnlace.classList.add("con-error"); pistaEnlace.textContent = MSG_ENLACE; }
   });
   iEnlace.dispatchEvent(new Event("input"));
   iTexto.addEventListener("input", () => campoTexto.classList.remove("con-error"));
@@ -1228,7 +1272,7 @@ function abrirFormulario(item, origen) {
     if (!texto) { campoTexto.classList.add("con-error"); iTexto.focus(); vibrar(30); return; }
     const enlaceTxt = iEnlace.value.trim();
     const enlace = enlaceSeguro(enlaceTxt);
-    if (enlaceTxt && !enlace) { campoEnlace.classList.add("con-error"); pistaEnlace.textContent = "Ese enlace no parece válido."; iEnlace.focus(); return; }
+    if (enlaceTxt && !enlace) { errorEnlace(); return; }
     const datos = { texto, enlace, notas: limpiar(iNotas.value, 300), fav: iFav.checked };
     let items = itemsDe(estado.yo).map((x) => ({ ...x }));
     if (editando) {
@@ -1256,6 +1300,7 @@ function abrirFormulario(item, origen) {
     campoTexto, campoEnlace,
     h("div", { class: "campo" }, h("label", { for: "fNotas" }, "Notas"), iNotas),
     h("label", { class: "interruptor", for: "fFav" }, h("span", {}, h("b", {}, "★ Lo que más ilusión me hace"), h("small", {}, "Aparecerá destacado arriba del todo")), iFav),
+    errorGuardar,
     h("div", { class: "pie-hoja" },
       editando ? h("button", { type: "button", class: "btn-peligro", onclick: () => { cerrarCapa(capa); borrarDeseo(item.id); } }, icono("papelera"), "Borrar") : null,
       h("button", { type: "submit", class: "btn-granate" }, editando ? "Guardar cambios" : "Añadir a mi carta")));
@@ -1601,6 +1646,19 @@ async function conectar() {
   const temporizador = setTimeout(() => {
     if (!estado.datos) pantallaCodigo("Está tardando mucho. Comprueba la conexión a internet y vuelve a intentarlo.");
   }, 15000);
+  let fam = null;
+  try { fam = FAMILIAS[await huella(estado.codigo)]; } catch (e) { console.error(e); }
+  if (!fam && MODO_PRUEBA) fam = Object.values(FAMILIAS)[0];
+  if (!fam) {
+    clearTimeout(temporizador);
+    estado.codigo = ""; ls.del("reyes-codigo");
+    pantallaCodigo("Ese código no es correcto. Revisa que esté bien escrito.");
+    return;
+  }
+  FAMILIA = fam.miembros; familiaId = fam.id;
+  estado.yo = ls.get(claveYo()) ?? (familiaId === "f1" ? ls.get("reyes-yo") : null);
+  if (!persona(estado.yo)) estado.yo = null;
+  else ls.set(claveYo(), estado.yo);
   try {
     estado.store = MODO_PRUEBA ? crearStoreLocal(estado.codigo) : await crearStoreFirebase(estado.codigo);
   } catch (e) {
@@ -1682,7 +1740,7 @@ setInterval(() => {
 /* ---------- Actualización automática ----------
    Al abrir la app (y al volver a ella) se comprueba si hay una versión nueva publicada.
    Si la hay, se carga sola con una dirección nueva para saltarse la caché del móvil. */
-const VERSION = "20261202-151714";
+const VERSION = "20261202-162122";
 function irAVersion(v) { const url = new URL(location.href); url.searchParams.set("v", v); location.replace(url.href); }
 async function comprobarVersion() {
   if (location.protocol === "file:" || !navigator.onLine) return;
