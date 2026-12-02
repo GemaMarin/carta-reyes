@@ -1,0 +1,14 @@
+{
+  "name": "Carta a los Reyes",
+  "short_name": "Carta a los Reyes",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1633",
+  "theme_color": "#0d1633",
+  "lang": "es",
+  "icons": [
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
