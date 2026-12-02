@@ -673,7 +673,7 @@ async function crearStoreFirebase(codigo) {
   const col = FB.collection(dbFirebase, "familias", codigo, "listas");
   return {
     escuchar(cb, alFallar) {
-      return FB.onSnapshot(col, (snap) => {
+      return FB.onSnapshot(col, { includeMetadataChanges: true }, (snap) => {
         const out = {};
         snap.forEach((d) => {
           const v = d.data({ serverTimestamps: "estimate" });
@@ -1629,10 +1629,12 @@ function guardarCopia() {
   tCopia = setTimeout(() => { try { localStorage.setItem(claveCopia(), JSON.stringify(estado.datos || {})); } catch {} }, 600);
 }
 let primeraCarga = true;
+let ultimaFirma = "";
 async function conectar() {
   estado.desuscribir?.();
   estado.datos = null;
   primeraCarga = true;
+  ultimaFirma = "";
   render();
   const temporizador = setTimeout(() => {
     if (!estado.datos) pantallaCodigo("Está tardando mucho. Comprueba la conexión a internet y vuelve a intentarlo.");
@@ -1665,6 +1667,10 @@ async function conectar() {
     if (primeraCarga && meta.desdeCache && meta.vacio && navigator.onLine) return;
     // Si ya enseñamos la copia local, no la pisamos con una caché vacía de Firebase
     if (meta.desdeCache && meta.vacio && estado.datos && Object.keys(estado.datos).length) return;
+    // Solo cambian los metadatos (p. ej. el servidor confirma lo que ya teníamos): no hace falta repintar
+    const firma = JSON.stringify(datos);
+    if (!primeraCarga && firma === ultimaFirma) return;
+    ultimaFirma = firma;
     clearTimeout(temporizador);
     const mioAntes = JSON.stringify(itemsDe(estado.yo)) + finalizada(estado.yo);
     const fotoAntes = fotoDe(estado.yo);
@@ -1737,7 +1743,7 @@ setInterval(() => {
 /* ---------- Actualización automática ----------
    Al abrir la app (y al volver a ella) se comprueba si hay una versión nueva publicada.
    Si la hay, se carga sola con una dirección nueva para saltarse la caché del móvil. */
-const VERSION = "20261202-181205";
+const VERSION = "20261202-220211";
 function irAVersion(v) { const url = new URL(location.href); url.searchParams.set("v", v); location.replace(url.href); }
 async function comprobarVersion() {
   if (location.protocol === "file:" || !navigator.onLine) return;
