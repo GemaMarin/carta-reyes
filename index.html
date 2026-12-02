@@ -486,6 +486,12 @@ const FAMILIAS = {
     { id: "pedro",   nombre: "Pedro",   color: "#2f6fa8" },
     { id: "violeta", nombre: "Violeta", color: "#7b4fa8" },
   ] },
+  "bb3e901103ef42b983ce9c4ec22b014784ee352624e37b0682d2a69dc519e0ef": { id: "f3", miembros: [
+    { id: "papa",      nombre: "Papá",      color: "#2f6b4f" },
+    { id: "mama",      nombre: "Mamá",      color: "#9a2335" },
+    { id: "laura",     nombre: "Laura",     color: "#2a8a86" },
+    { id: "alejandra", nombre: "Alejandra", color: "#c0567a" },
+  ] },
 };
 let FAMILIA = [];
 let familiaId = null;
@@ -1740,14 +1746,16 @@ setInterval(() => {
 /* ---------- Actualización automática ----------
    Al abrir la app (y al volver a ella) se comprueba si hay una versión nueva publicada.
    Si la hay, se carga sola con una dirección nueva para saltarse la caché del móvil. */
-const VERSION = "20261202-164711";
+const VERSION = "20261202-170958";
 function irAVersion(v) { const url = new URL(location.href); url.searchParams.set("v", v); location.replace(url.href); }
 async function comprobarVersion() {
   if (location.protocol === "file:" || !navigator.onLine) return;
   try {
-    const r = await fetch(location.pathname + "?comprobar=" + Date.now(), { cache: "no-store" });
+    // Archivo diminuto con la versión publicada (en vez de descargar la app entera)
+    const r = await fetch(new URL("version.json?t=" + Date.now(), location.href), { cache: "no-store" });
     if (!r.ok) return;
-    const m = (await r.text()).match(/const VERSION = "([0-9a-z-]+)"/);
+    const v = String((await r.json())?.version || "");
+    const m = /^[0-9a-z-]+$/.test(v) ? [null, v] : null;
     if (!m || m[1] === VERSION) return;
     if (new URL(location.href).searchParams.get("v") === m[1]) return; // evita bucles
     if (capas.length) { aviso("Hay una versión nueva de la app", { accion: "Actualizar", alPulsar: () => irAVersion(m[1]), ms: 10000 }); return; }
