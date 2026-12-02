@@ -304,7 +304,7 @@ body.en-inicio #cuenta{display:none}
 .acceso .flecha-acceso{margin-left:auto;opacity:.8;font-size:1.2rem}
 .acceso .insignia-nuevo{position:absolute;top:12px;right:14px}
 .familia-inicio{padding:18px 18px 16px}
-.familia-inicio h3,.curiosidad h3{margin:0 0 12px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
+.familia-inicio h3{margin:0 0 12px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
 .fila-familia{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .miembro{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:6px 2px;border-radius:14px;color:#fff;font-weight:800;font-size:.9rem;transition:background .2s}
 .miembro:hover{background:rgba(255,255,255,.06)}
@@ -314,10 +314,6 @@ body.en-inicio #cuenta{display:none}
 .miembro .check.si{background:#3fa877;color:#fff}
 .miembro .check.no{background:#59607f;color:#d7dcf3}
 .miembro small{font-weight:700;font-size:.72rem;color:var(--texto-claro);text-align:center;line-height:1.2}
-.curiosidad{padding:18px;display:flex;gap:14px;align-items:flex-start}
-.curiosidad .ico-grande{font-size:1.6rem;line-height:1}
-.curiosidad p{margin:0;color:#eef0fb;line-height:1.5}
-.curiosidad button{margin-top:8px;background:none;border:0;color:var(--oro);font-weight:800;padding:4px 0;font-size:.88rem}
 
 /* Compartir */
 .pie-carta{display:flex;justify-content:center;margin-top:14px}
@@ -901,21 +897,6 @@ const ESCENA = `<svg class="escena" viewBox="0 0 400 150" preserveAspectRatio="x
   </g>
   <path d="M0 132 C100 120 200 126 280 136 S370 142 400 134 L400 150 L0 150Z" fill="#14132f"/>
 </svg>`;
-const CURIOSIDADES = [
-  "Melchor trae oro, Gaspar incienso y Baltasar mirra.",
-  "Los zapatos junto a la ventana sirven para que los Reyes sepan dónde dejar los regalos de cada uno.",
-  "Dicen que a los camellos les viene genial encontrar un cubo de agua y algo de pan junto a los zapatos.",
-  "En el roscón se esconden una figurita y un haba. A quien le toca el haba… ¡paga el roscón el año que viene!",
-  "Los Reyes llegaron a Belén siguiendo una estrella que apareció en Oriente.",
-  "Si alguien se porta mal, los Reyes traen carbón… aunque casi siempre es de azúcar.",
-  "Truco: marca con ★ lo que más ilusión te hace y saldrá el primero en tu carta.",
-  "Truco: pega el enlace de la tienda y así no habrá dudas de modelo, talla o color.",
-  "Truco: en Familia, la etiqueta «Nuevo» te avisa de que alguien ha cambiado su carta.",
-  "La noche del 5 de enero, en muchas casas se deja turrón y una copita para los Reyes.",
-  "Las cabalgatas recorren las calles la tarde del 5 de enero repartiendo caramelos.",
-  "Truco: desde la carta de cada uno puedes compartirla como imagen por WhatsApp o email.",
-];
-let idxCuriosidad = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5) % CURIOSIDADES.length;
 function saludoHora() { const h = new Date().getHours(); return h >= 6 && h < 13 ? "Buenos días" : h >= 13 && h < 21 ? "Buenas tardes" : "Buenas noches"; }
 function objetivoReyes() {
   const a = new Date();
@@ -996,17 +977,7 @@ function pintarInicio() {
   const accesos = construirAccesos();
   const familia = construirFamiliaInicio();
 
-  const texto = h("p", {}, CURIOSIDADES[idxCuriosidad]);
-  const curiosidad = h("section", { class: "panel curiosidad entrada", style: "animation-delay:.16s" },
-    h("span", { class: "ico-grande", "aria-hidden": "true" }, "👑"),
-    h("div", {}, h("h3", {}, "¿Sabías que…?"), texto,
-      h("button", { type: "button", onclick: () => {
-        idxCuriosidad = (idxCuriosidad + 1) % CURIOSIDADES.length;
-        texto.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" });
-        texto.textContent = CURIOSIDADES[idxCuriosidad];
-      } }, "Otra curiosidad →")));
-
-  cont.append(h("div", { class: "inicio" }, hero, accesos, familia, curiosidad));
+  cont.append(h("div", { class: "inicio" }, hero, accesos, familia));
 }
 
 /* ---- Mi carta ---- */
